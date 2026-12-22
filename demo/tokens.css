@@ -1,0 +1,42 @@
+/* The design tokens the frame uses, with neutral values for the demo. A host brings its own. */
+:root {
+  --ecm-color-canvas: #fff;
+  --ecm-color-canvas-soft: #fafafa;
+  --ecm-color-hairline: #ebebeb;
+  --ecm-color-hairline-strong: #d6d6d6;
+  --ecm-color-ink: #171717;
+  --ecm-color-on-primary: #fff;
+  --ecm-color-primary: #171717;
+  --ecm-color-surface-strong: #f0f0f0;
+  --ecm-color-text-secondary: #666;
+  --ecm-color-warning-soft: #fdf3e1;
+  --ecm-color-warning-text: #7a4b00;
+  --ecm-radius-full: 9999px;
+  --ecm-radius-lg: 12px;
+  --ecm-radius-md: 8px;
+  --ecm-space-xxs: 4px;
+  --ecm-space-xs: 8px;
+  --ecm-space-sm: 12px;
+  --ecm-space-base: 16px;
+  --ecm-space-lg: 24px;
+  --ecm-space-xl: 32px;
+  --ecm-type-caption-font-size: 13px;
+  --ecm-type-caption-uppercase-font-size: 11px;
+  --ecm-type-nav-link-font-size: 14px;
+  --ecm-type-title-md-font-size: 18px;
+}
+
+body {
+  margin: 0;
+  color: var(--ecm-color-ink);
+  font:
+    15px/1.6 system-ui,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

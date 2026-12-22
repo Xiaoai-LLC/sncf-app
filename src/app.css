@@ -1,0 +1,263 @@
+/* Frame of the app: the bar, the tabs and what a phone needs around the pages. The host defines
+   the design tokens (--ecm-*); demo/tokens.css lists the ones used here. */
+.app {
+  --app-bar-height: 48px;
+  --app-tabs-height: 54px;
+
+  min-height: 100vh;
+  background: var(--ecm-color-canvas);
+}
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: calc(var(--app-bar-height) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0) var(--ecm-space-xs) 0 var(--ecm-space-base);
+  border-bottom: 1px solid var(--ecm-color-hairline);
+  background: var(--ecm-color-canvas);
+}
+
+.app-bar__title {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--ecm-type-title-md-font-size);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-bar__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: calc(-1 * var(--ecm-space-sm));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ecm-color-ink);
+  cursor: pointer;
+}
+
+.app-bar__back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.app-tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-top: 1px solid var(--ecm-color-hairline);
+  background: var(--ecm-color-canvas);
+}
+
+.app-tabs__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--app-tabs-height);
+  color: var(--ecm-color-text-secondary);
+  font-size: var(--ecm-type-caption-uppercase-font-size);
+}
+
+.app-tabs__item:hover {
+  text-decoration: none;
+}
+
+.app-tabs__item svg {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 2px;
+}
+
+.app-tabs__item.is-active {
+  color: var(--ecm-color-ink);
+  font-weight: 600;
+}
+
+.app-page {
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--ecm-space-base);
+  padding-bottom: calc(var(--app-tabs-height) + env(safe-area-inset-bottom, 0px) + var(--ecm-space-lg));
+}
+
+/* A wide window (desktop install) has room for the tabs in the title bar. */
+@media (width >= 900px) {
+  .app-tabs {
+    inset: 0 auto auto 50%;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translateX(-50%);
+  }
+
+  .app-tabs__item {
+    flex: none;
+    flex-direction: row;
+    height: var(--app-bar-height);
+    padding: 0 var(--ecm-space-base);
+    font-size: var(--ecm-type-nav-link-font-size);
+  }
+
+  .app-tabs__item svg {
+    width: 16px;
+    height: 16px;
+    margin: 0 var(--ecm-space-xxs) 0 0;
+  }
+
+  .app-page {
+    padding: var(--ecm-space-lg);
+  }
+}
+
+.app-banner {
+  margin: 0 0 var(--ecm-space-base);
+  padding: var(--ecm-space-xs) var(--ecm-space-sm);
+  border-radius: var(--ecm-radius-md);
+  background: var(--ecm-color-warning-soft);
+  color: var(--ecm-color-warning-text);
+}
+
+.app-banner button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.app-hint {
+  margin: 0;
+  padding: var(--ecm-space-xl) 0;
+  color: var(--ecm-color-text-secondary);
+  text-align: center;
+}
+
+.app-button {
+  display: block;
+  min-height: 44px;
+  margin: var(--ecm-space-base) auto 0;
+  padding: 0 var(--ecm-space-lg);
+  border: 1px solid var(--ecm-color-hairline-strong);
+  border-radius: var(--ecm-radius-md);
+  background: var(--ecm-color-canvas);
+  color: var(--ecm-color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-button--primary {
+  border-color: var(--ecm-color-primary);
+  background: var(--ecm-color-primary);
+  color: var(--ecm-color-on-primary);
+}
+
+.app-group h2 {
+  margin: var(--ecm-space-base) 0 var(--ecm-space-xs);
+  color: var(--ecm-color-text-secondary);
+  font-size: var(--ecm-type-caption-font-size);
+  font-weight: 500;
+}
+
+.app-group:first-child h2 {
+  margin-top: 0;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: var(--ecm-space-xs);
+}
+
+.app-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  padding: var(--ecm-space-xs) var(--ecm-space-xxs);
+  border-radius: var(--ecm-radius-lg);
+  background: var(--ecm-color-canvas-soft);
+  color: var(--ecm-color-ink);
+  text-align: center;
+}
+
+.app-tile:hover {
+  background: var(--ecm-color-surface-strong);
+  text-decoration: none;
+}
+
+.app-tile svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--ecm-space-xs);
+}
+
+.app-profile {
+  display: flex;
+  align-items: center;
+  padding: var(--ecm-space-xs) 0 var(--ecm-space-base);
+}
+
+.app-profile img {
+  flex: none;
+  margin-right: var(--ecm-space-sm);
+  border-radius: var(--ecm-radius-full);
+}
+
+.app-profile strong,
+.app-profile small {
+  display: block;
+}
+
+.app-profile strong {
+  font-size: var(--ecm-type-title-md-font-size);
+}
+
+.app-profile small {
+  color: var(--ecm-color-text-secondary);
+}
+
+.app-rows > a,
+.app-rows > button,
+.app-rows summary {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--ecm-space-base) 0;
+  border: 0;
+  border-bottom: 1px solid var(--ecm-color-hairline);
+  background: none;
+  color: var(--ecm-color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-rows details p {
+  color: var(--ecm-color-text-secondary);
+}
+
+/* iOS zooms into inputs with smaller text and does not zoom back. */
+@media (pointer: coarse) {
+  .app input,
+  .app select,
+  .app textarea {
+    font-size: 16px;
+  }
+}
